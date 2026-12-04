@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics- and Visibility-Aware Volumetric Ergodic Control</title>
+  <meta name="description" content="Physics- and Visibility-Aware Volumetric Ergodic Control for Target Search in Clutter." />
+  <meta property="og:title" content="Physics- and Visibility-Aware Volumetric Ergodic Control for Target Search in Clutter" />
+  <meta property="og:image" content="assets/images/poster_hero3d.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=14" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER + SINGLE CONTINUOUS 3D SHOWCASE VIDEO
+       ====================================================================== -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-header">
+        <h1 class="hero-title">
+          Physics- and Visibility-Aware<br />
+          Volumetric Ergodic Control for Target Search in Clutter
+        </h1>
+        <div class="hero-authors">Anonymous Authors &nbsp;·&nbsp; IEEE RA-L Submitted</div>
+        <div class="hero-links">
+          <a class="primary-link" href="assets/paper/PVA_VEC_RAL_Anonymous.pdf" target="_blank" rel="noopener">Paper (PDF)</a>
+          <a class="primary-link" href="https://github.com/anonymous-research-art/PVA-VEC-Code" target="_blank" rel="noopener">Code (GitHub)</a>
+        </div>
+      </div>
+
+      <div class="video-stage">
+        <video id="vid-hero-main" class="plate-video" playsinline controls preload="metadata" poster="assets/images/poster_main.jpg?v=2">
+          <source src="assets/videos/supplementary_video.mp4?v=3" type="video/mp4" />
+          <track kind="captions" src="assets/videos/supplementary_video.vtt?v=3" srclang="en" label="English" />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       BACKGROUND · ERGODIC CONTROL -> VEC -> LIMITS IN CLUTTER
+       ====================================================================== -->
+  <section id="background" class="section">
+    <div class="container">
+      <h2 class="section-title">Background</h2>
+      <div class="concept-split">
+
+        <!-- Left Group: Prior Work (Ergodic Control -> Volumetric Ergodic Control) -->
+        <div class="concept-group prior">
+          <div class="concept-group-label">Prior work</div>
+          <div class="concept-pair">
+
+            <!-- 1. Ergodic Control -->
+            <article class="concept-col">
+              <svg class="concept-fig" viewBox="0 0 280 156" role="img" aria-label="Ergodic control point trajectory matching target belief">
+                <defs>
+                  <radialGradient id="bg-b1" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#e87a42" stop-opacity="0.72" />
+                    <stop offset="55%" stop-color="#f5b996" stop-opacity="0.34" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect x="0.5" y="0.5" width="279" height="155" fill="#ffffff" stroke="#e2e0d8" />
+                <g stroke="#f1f0eb" stroke-width="1">
+                  <line x1="56" y1="1" x2="56" y2="155" /><line x1="112" y1="1" x2="112" y2="155" />
+                  <line x1="168" y1="1" x2="168" y2="155" /><line x1="224" y1="1" x2="224" y2="155" />
+                  <line x1="1" y1="52" x2="279" y2="52" /><line x1="1" y1="104" x2="279" y2="104" />
+                </g>
+                <circle cx="96" cy="96" r="48" fill="url(#bg-b1)" />
+                <circle cx="198" cy="60" r="44" fill="url(#bg-b1)" />
+                <path d="M 36 124 C 54 114, 72 72, 96 76 C 118 80, 118 118, 92 114 C 72 111, 80 86, 116 80 C 148 74, 168 42, 198 44 C 224 46, 226 82, 196 80 C 174 78, 184 56, 206 58"
+                      fill="none" stroke="#555861" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="36" cy="124" r="3.5" fill="#ffffff" stroke="#7c808a" stroke-width="1.8" />
+                <circle cx="206" cy="58" r="5" fill="#2c2f36" stroke="#ffffff" stroke-width="1.8" />
+              </svg>
+              <h3 class="concept-head">Ergodic Control</h3>
+              <p class="concept-body">
+                Allocates a point trajectory so time spent matches target belief.
+              </p>
+            </article>
+
+            <!-- 2. Volumetric Ergodic Control (neutral prior-work palette) -->
+            <article class="concept-col">
+              <svg class="concept-fig" viewBox="0 0 280 156" role="img" aria-label="Volumetric ergodic control covering belief with a finite sensor footprint">
+                <rect x="0.5" y="0.5" width="279" height="155" fill="#ffffff" stroke="#e2e0d8" />
+                <g stroke="#f1f0eb" stroke-width="1">
+                  <line x1="56" y1="1" x2="56" y2="155" /><line x1="112" y1="1" x2="112" y2="155" />
+                  <line x1="168" y1="1" x2="168" y2="155" /><line x1="224" y1="1" x2="224" y2="155" />
+                  <line x1="1" y1="52" x2="279" y2="52" /><line x1="1" y1="104" x2="279" y2="104" />
+                </g>
+                <circle cx="96" cy="96" r="48" fill="url(#bg-b1)" />
+                <circle cx="198" cy="60" r="44" fill="url(#bg-b1)" />
+                <!-- Swept footprint swath in neutral slate (prior work) -->
+                <path d="M 46 116 C 88 108, 122 86, 154 74" fill="none" stroke="#6c7380" stroke-opacity="0.14" stroke-width="44" stroke-linecap="round" />
+                <path d="M 154 74 L 222 36 A 76 76 0 0 1 226 98 Z" fill="#6c7380" fill-opacity="0.18" stroke="#6c7380" stroke-opacity="0.55" stroke-width="1.2" />
+                <g fill="#555861" fill-opacity="0.72">
+                  <circle cx="176" cy="68" r="2.2" /><circle cx="194" cy="60" r="2.2" /><circle cx="212" cy="52" r="2.2" />
+                  <circle cx="179" cy="75" r="2.2" /><circle cx="198" cy="73" r="2.2" /><circle cx="216" cy="70" r="2.2" />
+                  <circle cx="177" cy="83" r="2.2" /><circle cx="196" cy="85" r="2.2" /><circle cx="214" cy="88" r="2.2" />
+                </g>
+                <path d="M 42 118 C 82 108, 118 86, 154 74" fill="none" stroke="#555861" stroke-width="2.3" stroke-linecap="round" />
+                <circle cx="42" cy="118" r="3.5" fill="#ffffff" stroke="#7c808a" stroke-width="1.8" />
+                <circle cx="154" cy="74" r="5.5" fill="#2c2f36" stroke="#ffffff" stroke-width="1.8" />
+              </svg>
+              <h3 class="concept-head">Volumetric Ergodic Control</h3>
+              <p class="concept-body">
+                Covers belief with a finite sensor footprint instead of a single point.
+              </p>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Right Group: Where Prior Work Breaks in Clutter -->
+        <div class="concept-group limit">
+          <div class="concept-group-label">Where prior work breaks</div>
+          <article class="concept-col">
+            <svg class="concept-fig" viewBox="0 0 280 156" role="img" aria-label="Standard VEC fails in clutter from both wall occlusion and long-range sensing decay">
+              <defs>
+                <radialGradient id="bg-range-fade" cx="62" cy="84" r="188" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6c7380" stop-opacity="0.30" />
+                  <stop offset="32%" stop-color="#6c7380" stop-opacity="0.16" />
+                  <stop offset="68%" stop-color="#8b8982" stop-opacity="0.06" />
+                  <stop offset="100%" stop-color="#8b8982" stop-opacity="0.02" />
+                </radialGradient>
+              </defs>
+              <rect x="0.5" y="0.5" width="279" height="155" fill="#ffffff" stroke="#e5bcbc" />
+              <g stroke="#f3f1ee" stroke-width="1">
+                <line x1="56" y1="1" x2="56" y2="155" /><line x1="112" y1="1" x2="112" y2="155" />
+                <line x1="168" y1="1" x2="168" y2="155" /><line x1="224" y1="1" x2="224" y2="155" />
+                <line x1="1" y1="52" x2="279" y2="52" /><line x1="1" y1="104" x2="279" y2="104" />
+              </g>
+              <!-- Belief pockets: one behind wall, one far down the open corridor -->
+              <circle cx="174" cy="116" r="34" fill="url(#bg-b1)" />
+              <circle cx="232" cy="48" r="32" fill="url(#bg-b1)" />
+
+              <!-- Upper clear-corridor FOV wedge (fades strongly with distance -> misses distant target!) -->
+              <path d="M 62 84 L 246 24 A 192 192 0 0 1 252 72 L 116 72 L 62 84 Z"
+                    fill="url(#bg-range-fade)" stroke="#8b8982" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 3" />
+
+              <!-- Lower occluded part of nominal FOV (blindly crosses partition wall) -->
+              <path d="M 62 84 L 116 72 L 116 112 Z" fill="#6c7380" fill-opacity="0.22" />
+              <path d="M 127 72 L 210 72 A 150 150 0 0 1 196 138 L 127 112 Z"
+                    fill="#d03b3b" fill-opacity="0.11" stroke="#d03b3b" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="4 3" />
+
+              <!-- Shrinking/fading visible samples along clear corridor (near strong -> far too weak) -->
+              <circle cx="88" cy="77" r="3.0" fill="#555861" fill-opacity="0.86" />
+              <circle cx="114" cy="67" r="2.5" fill="#555861" fill-opacity="0.68" />
+              <circle cx="144" cy="59" r="2.0" fill="#6c7380" fill-opacity="0.46" />
+              <circle cx="176" cy="53" r="1.5" fill="#8b8982" fill-opacity="0.32" />
+              <circle cx="206" cy="49" r="1.2" fill="#8b8982" fill-opacity="0.24" />
+              <circle cx="92" cy="84" r="2.8" fill="#555861" fill-opacity="0.82" />
+              <circle cx="142" cy="67" r="1.8" fill="#6c7380" fill-opacity="0.40" />
+              <circle cx="182" cy="62" r="1.3" fill="#8b8982" fill-opacity="0.24" />
+
+              <!-- False-credit samples behind partition wall -->
+              <g fill="none" stroke="#d03b3b" stroke-width="1.4">
+                <circle cx="142" cy="88" r="3.0" /><circle cx="162" cy="86" r="3.0" />
+                <circle cx="144" cy="104" r="3.0" /><circle cx="164" cy="102" r="3.0" />
+              </g>
+
+              <!-- Multi-obstacle cluttered interior: doorway walls, alcove, pillars, corner blocks -->
+              <g fill="#33363f">
+                <rect x="26" y="18" width="22" height="20" rx="1" />
+                <rect x="116" y="1" width="11" height="32" />
+                <rect x="116" y="72" width="11" height="83" />
+                <rect x="178" y="74" width="44" height="10" />
+                <rect x="234" y="102" width="22" height="26" rx="1" />
+                <rect x="34" y="118" width="20" height="18" rx="1" />
+                <rect x="172" y="12" width="20" height="14" rx="1" />
+              </g>
+
+              <!-- Target 1: occluded behind wall (undetected red ring) -->
+              <circle cx="174" cy="116" r="5.4" fill="#ffffff" stroke="#d03b3b" stroke-width="2.3" />
+              <!-- Target 2: in clear line-of-sight, but too far -> faded & undetected red ring -->
+              <circle cx="232" cy="48" r="5.4" fill="#ffffff" stroke="#d03b3b" stroke-width="2.3" />
+
+              <!-- Subtle minimal callouts for the two failure modes -->
+              <text x="232" y="67" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#8b3a3a">too far</text>
+              <text x="174" y="135" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#b83b3b">occluded</text>
+
+              <!-- Robot path stalled at partition -->
+              <path d="M 24 84 L 62 84" fill="none" stroke="#52555e" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="24" cy="84" r="3.3" fill="#ffffff" stroke="#6f737d" stroke-width="1.8" />
+              <circle cx="62" cy="84" r="5.4" fill="#2c2f36" stroke="#ffffff" stroke-width="1.8" />
+            </svg>
+            <h3 class="concept-head limit-head">Limits in Clutter</h3>
+            <p class="concept-body">
+              Nominal footprints ignore occlusion, disconnected rooms, and degraded detection.
+            </p>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       HOW IT WORKS · REAL 3D RAYTRACED MECHANISM ANIMATION
+       ====================================================================== -->
+  <section id="mechanism" class="section">
+    <div class="container">
+      <h2 class="section-title">How It Works</h2>
+      <video class="plate-video" autoplay muted loop playsinline controls poster="assets/images/poster_mechanism.png?v=6">
+        <source src="assets/videos/mechanism_explainer.mp4?v=7" type="video/mp4" />
+      </video>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       METHOD · INTERACTIVE CORE MECHANISMS (3 TABS)
+       ====================================================================== -->
+  <section id="method" class="section">
+    <div class="container">
+      <h2 class="section-title">Method</h2>
+
+      <div class="stage-bar">
+        <div class="tab-row" role="tablist">
+          <button class="tab-btn active" data-motiv-target="lab-vis">Visibility</button>
+          <button class="tab-btn" data-motiv-target="lab-geo">Neumann vs. Cosine</button>
+          <button class="tab-btn" data-motiv-target="lab-alt">Camera Altitude</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: LiDAR Visibility -->
+      <div id="lab-vis" class="lab-panel motiv-panel active">
+        <div class="canvas-area">
+          <canvas id="canvas-lab-vis" style="touch-action:none;"></canvas>
+          <div class="hint-caption">Drag the robot to move · Drag the aim handle (or click anywhere) to rotate heading.</div>
+        </div>
+        <div class="controls-col">
+          <div class="toggle-line">
+            <button class="seg-btn active" data-vis-mode="pva">PVA-VEC</button>
+            <button class="seg-btn" data-vis-mode="orig">VEC</button>
+          </div>
+          <div class="slider-block">
+            <div class="slider-top"><span>Yaw rate</span><strong id="vis-omega-val">0.35 rad/s</strong></div>
+            <input id="vis-omega" type="range" min="0" max="2.6" value="0.35" step="0.05" />
+          </div>
+          <div class="stat-grid">
+            <div class="stat-item ours"><div class="slabel">Visible</div><div class="sval" id="vis-m-visible">—</div></div>
+            <div class="stat-item"><div class="slabel">Behind wall</div><div class="sval" id="vis-m-false">—</div></div>
+            <div class="stat-item"><div class="slabel">Detection p(ω)</div><div class="sval" id="vis-m-prob">—</div></div>
+            <div class="stat-item"><div class="slabel">Total weight</div><div class="sval" id="vis-m-weight">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Neumann vs. Cosine Modes -->
+      <div id="lab-geo" class="lab-panel motiv-panel">
+        <div class="canvas-area">
+          <canvas id="canvas-lab-geo"></canvas>
+          <div class="hint-caption">Click anywhere in the room to release streamlines.</div>
+        </div>
+        <div class="controls-col">
+          <div class="toggle-line">
+            <button class="seg-btn active" data-geo-mode="geo">Neumann</button>
+            <button class="seg-btn" data-geo-mode="cos">Cosine</button>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-item ours"><div class="slabel">Reach room</div><div class="sval" id="geo-stat-outcome">—</div></div>
+            <div class="stat-item"><div class="slabel">Wall-stalled</div><div class="sval" id="geo-stat-wall">—</div></div>
+          </div>
+          <div class="text-actions">
+            <button id="geo-reset-btn" class="text-btn">Reset streamlines</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Camera Altitude -->
+      <div id="lab-alt" class="lab-panel motiv-panel">
+        <div class="canvas-area">
+          <canvas id="canvas-lab-alt" style="cursor:ns-resize;touch-action:none;"></canvas>
+          <div class="hint-caption">Click or drag vertically on the scene or curve to adjust altitude.</div>
+        </div>
+        <div class="controls-col">
+          <div class="slider-top"><span>Altitude</span><strong id="alt-z-val" style="font-size:1.55rem;color:var(--ours-dark);">3.6 m</strong></div>
+          <div class="text-actions">
+            <button class="text-btn" data-alt-preset="3.6">PVA-VEC · 3.6 m</button>
+            <button class="text-btn" data-alt-preset="6.3">No survival · 6.3 m</button>
+            <button class="text-btn" data-alt-preset="9.4">VEC (+Bayes) · 9.4 m</button>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-item ours"><div class="slabel">Detection p(r)</div><div class="sval" id="alt-m-prob">—</div></div>
+            <div class="stat-item ours"><div class="slabel">Effort</div><div class="sval" id="alt-m-eff">—</div></div>
+            <div class="stat-item"><div class="slabel">Footprint</div><div class="sval" id="alt-m-area">—</div></div>
+            <div class="stat-item"><div class="slabel">Regime</div><div class="sval" id="alt-m-regime" style="font-size:1rem;">—</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       ROLLOUT EXPLORER · INTERACTIVE 3D EXPLORER & 2D ARENA
+       ====================================================================== -->
+  <section id="explorer" class="section">
+    <div class="container">
+      <h2 class="section-title">Rollout Explorer</h2>
+
+      <div class="stage-bar">
+        <div class="tab-row" role="tablist">
+          <button class="tab-btn active" data-exp-target="lab-3d">3D Explorer</button>
+          <button class="tab-btn" data-exp-target="lab-2d">2D Arena</button>
+        </div>
+      </div>
+
+      <!-- TAB 1: Interactive 3D Urban Explorer -->
+      <div id="lab-3d" class="lab-panel wide exp-panel active">
+        <div class="explorer-selector">
+          <div class="selector-group primary">
+            <span class="selector-label">Layout</span>
+            <div class="pill-row">
+              <button class="layout-seg active" data-a3d-layout="B">Gate</button>
+              <button class="layout-seg" data-a3d-layout="A">Block</button>
+              <button class="layout-seg" data-a3d-layout="C">Courtyard</button>
+            </div>
+          </div>
+          <div class="selector-group secondary">
+            <span class="selector-label">Method</span>
+            <div class="chip-row" id="a3d-planner-bar"></div>
+          </div>
+        </div>
+
+        <div class="arena-3d-grid">
+          <div class="canvas-area">
+            <canvas id="canvas-arena-3d" style="cursor:grab;touch-action:none;"></canvas>
+            <div id="a3d-orbit-cue" class="orbit-cue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 0 1-15.5 6.3"/><path d="M3 12a9 9 0 0 1 15.5-6.3"/><polyline points="16 5 19 6 18 9"/><polyline points="8 19 5 18 6 15"/></svg>
+              <span>Drag to rotate · Scroll to zoom</span>
+            </div>
+            <div class="cam-presets">
+              <button class="text-btn active" data-a3d-cam="iso">Perspective</button>
+              <button class="text-btn" data-a3d-cam="top">Top view</button>
+              <button class="text-btn" data-a3d-cam="low">Street level</button>
+              <button class="text-btn active" id="a3d-auto-orbit">Auto-rotate</button>
+            </div>
+          </div>
+          <div class="controls-col">
+            <div class="stat-grid" style="border-top:none;padding-top:0;">
+              <div class="stat-item"><div class="slabel">Altitude</div><div class="sval" id="a3d-hud-alt">—</div></div>
+              <div class="stat-item"><div class="slabel">Mean altitude</div><div class="sval" id="a3d-hud-meanz">—</div></div>
+              <div class="stat-item ours"><div class="slabel">Visible rays</div><div class="sval" id="a3d-hud-vis">—</div></div>
+              <div class="stat-item"><div class="slabel">Blocked rays</div><div class="sval" id="a3d-hud-occ" style="color:var(--block);">—</div></div>
+            </div>
+            <div>
+              <div class="slider-top" style="margin-bottom:6px;"><span style="font-size:0.9rem;color:var(--muted);">Remaining belief</span><strong id="a3d-hud-belief" style="font-size:0.98rem;">100%</strong></div>
+              <div class="belief-track"><div id="a3d-belief-fill" class="belief-fill" style="width:100%;"></div></div>
+            </div>
+            <div>
+              <div class="slabel" style="font-size:0.9rem;color:var(--muted);">Targets</div>
+              <div class="target-dots" id="a3d-target-dots"></div>
+            </div>
+            <div>
+              <div class="slabel" style="font-size:0.9rem;color:var(--muted);margin-bottom:6px;">Altitude trace</div>
+              <canvas id="canvas-alt-spark"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="playback-row">
+          <button id="a3d-play" class="play-btn" aria-label="Play or pause 3D playback">❚❚</button>
+          <input id="a3d-scrub" type="range" min="0" max="106" value="0" />
+          <div id="a3d-step-readout" class="step-readout">Step 0 / 106</div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Interactive 2D Ground Arena -->
+      <div id="lab-2d" class="lab-panel wide exp-panel">
+        <div class="explorer-selector">
+          <div class="selector-group primary">
+            <span class="selector-label">Layout</span>
+            <div class="pill-row">
+              <button class="layout-seg active" data-g2d-layout="A">Partition</button>
+              <button class="layout-seg" data-g2d-layout="B">Doorway</button>
+              <button class="layout-seg" data-g2d-layout="C">Serpentine</button>
+              <button class="layout-seg" data-g2d-layout="D">Pillars</button>
+              <button class="layout-seg" data-g2d-layout="E">Nested rooms</button>
+              <button class="layout-seg" data-g2d-layout="F">Cul-de-sac</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-area">
+          <canvas id="canvas-arena-2d"></canvas>
+        </div>
+
+        <div class="playback-row">
+          <button id="g2d-play" class="play-btn" aria-label="Play or pause 2D playback">❚❚</button>
+          <input id="g2d-scrub" type="range" min="0" max="300" value="0" />
+          <div id="g2d-step-readout" class="step-readout">Step 0 / 300</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       RESULTS & ABLATIONS · SIMPLE, INSTANT-READ VISUALS
+       ====================================================================== -->
+  <section id="results" class="section" style="padding-bottom:88px;">
+    <div class="container">
+      <h2 class="section-title">Results</h2>
+
+      <div class="bench-bar">
+        <div class="tab-row" role="tablist">
+          <button class="bench-btn active" data-bench-id="I">Ground Search (300 trials)</button>
+          <button class="bench-btn" data-bench-id="II">Aerial Search (150 trials)</button>
+        </div>
+        <div id="bench-headline" class="bench-headline"></div>
+      </div>
+
+      <div class="chart-block">
+        <svg id="bench-chart-svg" role="img" aria-label="Benchmark comparison"></svg>
+      </div>
+
+      <div class="chart-block">
+        <h3 class="chart-subhead">Ablation</h3>
+        <div class="ablation-cols">
+          <div>
+            <div class="abl-col-title">Ground (300 trials)</div>
+            <svg id="ablation-ground-svg" role="img" aria-label="Ground ablations"></svg>
+          </div>
+          <div>
+            <div class="abl-col-title">Aerial (150 trials)</div>
+            <svg id="ablation-aerial-svg" role="img" aria-label="Aerial ablations"></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/sim-labs.js?v=9"></script>
+  <script src="js/sim-arenas.js?v=9"></script>
+  <script src="js/charts.js?v=8"></script>
+  <script src="js/main.js?v=9"></script>
+</body>
+</html>

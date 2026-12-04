@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:06.543
+Physics- and visibility-aware volumetric ergodic control, for target search in clutter.
+
+00:00:07.083 --> 00:00:11.996
+A search must plan how well a look can detect, and where the robot can look.
+
+00:00:12.517 --> 00:00:21.131
+Coverage alone cannot tell a weak look from a strong one. Adding detection effort brings the camera closer, where a look detects far more.
+
+00:00:21.650 --> 00:00:28.383
+A nominal footprint counts samples hidden behind a wall. We weight every sample by its visibility.
+
+00:00:29.183 --> 00:00:35.104
+Cosine modes pull coverage into the wall. Free-space modes lead it through the doorway.
+
+00:00:36.183 --> 00:00:44.951
+Six planners search the same room. PVA-VEC finds all three targets in 78 steps; next-best-view needs 184.
+
+00:00:48.783 --> 00:00:56.348
+Across six layouts, it finds every target without collision, in 36 percent fewer steps than the best baseline.
+
+00:00:56.883 --> 00:01:07.099
+In aerial search, rays that reach the ground clear the belief; blocked rays do not. The robot climbs over a roofline, then descends for closer looks.
+
+00:01:10.083 --> 00:01:18.923
+On the same trial, next-best-view needs 163 steps, and standard VEC 246, against 106.
+
+00:01:19.717 --> 00:01:24.733
+Again, every target is found, in 22 percent fewer steps.
+
+00:01:25.250 --> 00:01:30.626
+Only PVA-VEC reaches full safe success in all 450 trials.
+
+00:01:31.150 --> 00:01:35.490
+Remove any one element, and that success drops.
+
+00:01:36.017 --> 00:01:39.820
+Code and more examples are on the project page.
